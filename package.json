@@ -1,0 +1,38 @@
+{
+  "name": "truth-score-checker",
+  "version": "1.0.0",
+  "description": "A constitutional instrument for AI integrity—detecting hallucinations, anchoring truth, and restoring trust in machine-generated text.",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd client && npm install && npm run build",
+    "start": "node server/index.js",
+    "vercel-build": "cd client && npm install && npm run build",
+    "db:setup": "node scripts/setup-db.mjs",
+    "db:migrate": "node scripts/migrate-db.mjs",
+    "test": "vitest",
+    "verify:all": "node scripts/verify-all.mjs",
+    "verify:requirements": "node scripts/verify-all.mjs",
+    "verify:security": "node scripts/test-security.mjs",
+    "verify:diagnostic": "node scripts/verify-all.mjs && node scripts/test-security.mjs",
+    "test:security": "node scripts/test-security.mjs"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "pg": "^8.11.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "axios": "^1.6.2",
+    "openai": "^4.28.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "vitest": "^1.0.4",
+    "nodemon": "^3.0.2"
+  }
+}

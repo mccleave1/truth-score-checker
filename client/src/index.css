@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Truth Score Visualization */
+.truth-score-circle {
+  @apply relative w-32 h-32 rounded-full flex items-center justify-center;
+}
+
+.truth-score-circle.excellent {
+  @apply bg-green-100;
+}
+
+.truth-score-circle.good {
+  @apply bg-blue-100;
+}
+
+.truth-score-circle.moderate {
+  @apply bg-yellow-100;
+}
+
+.truth-score-circle.poor {
+  @apply bg-red-100;
+}
+
+.truth-score-value {
+  @apply text-4xl font-bold;
+}
+
+.truth-score-circle.excellent .truth-score-value {
+  @apply text-green-600;
+}
+
+.truth-score-circle.good .truth-score-value {
+  @apply text-blue-600;
+}
+
+.truth-score-circle.moderate .truth-score-value {
+  @apply text-yellow-600;
+}
+
+.truth-score-circle.poor .truth-score-value {
+  @apply text-red-600;
+}
+
+/* Hallucination Alert */
+.hallucination-alert {
+  @apply bg-red-50 border-l-4 border-red-500 p-4 rounded;
+}
+
+.hallucination-alert-title {
+  @apply text-red-800 font-bold;
+}
+
+.hallucination-alert-text {
+  @apply text-red-700;
+}
+
+/* Loading Animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
